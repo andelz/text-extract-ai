@@ -3,7 +3,8 @@
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
-    "start": "ng serve",
+    "start": "ng serve --proxy-config proxy.conf.json --port 3303",
+    "server": "npx tsx server/index.ts",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test"
@@ -17,15 +18,28 @@
     "@angular/forms": "^21.2.0",
     "@angular/platform-browser": "^21.2.0",
     "@angular/router": "^21.2.0",
+    "@anthropic-ai/sdk": "^0.81.0",
+    "@huggingface/transformers": "^4.0.1",
+    "@llamaindex/liteparse": "^1.4.2",
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "multer": "^2.1.1",
+    "pdfjs-dist": "^5.6.205",
     "rxjs": "~7.8.0",
-    "tslib": "^2.3.0"
+    "tesseract.js": "^7.0.0",
+    "tslib": "^2.3.0",
+    "url": "^0.11.4"
   },
   "devDependencies": {
     "@angular/build": "^21.2.6",
     "@angular/cli": "^21.2.6",
     "@angular/compiler-cli": "^21.2.0",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/multer": "^2.1.0",
     "jsdom": "^28.0.0",
     "prettier": "^3.8.1",
+    "tsx": "^4.21.0",
     "typescript": "~5.9.2",
     "vitest": "^4.0.8"
   }

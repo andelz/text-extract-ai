@@ -1,0 +1,2017 @@
+[
+  {
+    "version": 1,
+    "lastModificationDate": "2024-11-18T09:36:27.097Z",
+    "propertyDefinition": [
+      {
+        "id": "system:objectId",
+        "description": "Id of the object",
+        "propertyType": "id",
+        "cardinality": "single",
+        "updatability": "readonly",
+        "required": false
+      },
+      {
+        "id": "system:baseTypeId",
+        "description": "Id of the base object-type for the object",
+        "propertyType": "id",
+        "cardinality": "single",
+        "updatability": "readonly",
+        "required": false
+      },
+      {
+        "id": "system:objectTypeId",
+        "description": "Id of the object’s type",
+        "propertyType": "id",
+        "cardinality": "single",
+        "updatability": "oncreate",
+        "required": false
+      },
+      {
+        "id": "system:secondaryObjectTypeIds",
+        "description": "Ids of the object’s secondary types.",
+        "propertyType": "id",
+        "cardinality": "multi",
+        "updatability": "readwrite",
+        "required": false
+      },
+      {
+        "id": "system:createdBy",
+        "description": "User who created the object",
+        "propertyType": "string",
+        "cardinality": "single",
+        "updatability": "readonly",
+        "required": false
+      },
+      {
+        "id": "system:creationDate",
+        "description": "DateTime when the object was created",
+        "propertyType": "datetime",
+        "cardinality": "single",
+        "updatability": "readonly",
+        "required": false
+      },
+      {
+        "id": "system:lastModifiedBy",
+        "description": "User who last modified the object",
+        "propertyType": "string",
+        "cardinality": "single",
+        "updatability": "readonly",
+        "required": false
+      },
+      {
+        "id": "system:lastModificationDate",
+        "description": "DateTime when the object was last modified",
+        "propertyType": "datetime",
+        "cardinality": "single",
+        "updatability": "readonly",
+        "required": false
+      },
+      {
+        "id": "system:parentId",
+        "description": "Id of the parent object",
+        "propertyType": "id",
+        "cardinality": "single",
+        "updatability": "readwrite",
+        "required": false
+      },
+      {
+        "id": "system:parentObjectTypeId",
+        "description": "Object type id of the parent object",
+        "propertyType": "id",
+        "cardinality": "single",
+        "updatability": "readonly",
+        "required": false
+      },
+      {
+        "id": "system:versionNumber",
+        "description": "The version number of the object",
+        "propertyType": "integer",
+        "cardinality": "single",
+        "updatability": "readonly",
+        "required": true
+      },
+      {
+        "id": "system:tenant",
+        "description": "The tenant this object belongs to",
+        "propertyType": "string",
+        "cardinality": "single",
+        "updatability": "readonly",
+        "required": true,
+        "maxLength": 36
+      },
+      {
+        "id": "system:traceId",
+        "description": "The trace id of operation",
+        "propertyType": "string",
+        "cardinality": "single",
+        "updatability": "readonly",
+        "required": true,
+        "maxLength": 64
+      },
+      {
+        "id": "system:tags",
+        "description": "the tag table of an object",
+        "propertyType": "table",
+        "cardinality": "single",
+        "updatability": "readwrite",
+        "required": false,
+        "queryable": true,
+        "columnDefinitions": [
+          {
+            "id": "name",
+            "description": "the name of the tag",
+            "propertyType": "string",
+            "cardinality": "single",
+            "required": true
+          },
+          {
+            "id": "state",
+            "description": "the numeric state of the tag",
+            "propertyType": "integer",
+            "cardinality": "single",
+            "required": true
+          },
+          {
+            "id": "creationDate",
+            "description": "date of creation or update",
+            "propertyType": "datetime",
+            "cardinality": "single",
+            "required": true
+          },
+          {
+            "id": "traceId",
+            "description": "The trace id of operation",
+            "propertyType": "string",
+            "cardinality": "single",
+            "required": true,
+            "maxLength": 64
+          },
+          {
+            "id": "createdBy",
+            "description": "user who created or updated the tag",
+            "propertyType": "string",
+            "cardinality": "single",
+            "required": false
+          }
+        ]
+      },
+      {
+        "id": "system:contentStreamLength",
+        "description": "Length of the content stream (in bytes)",
+        "propertyType": "integer",
+        "cardinality": "single",
+        "updatability": "readonly",
+        "required": false
+      },
+      {
+        "id": "system:contentStreamMimeType",
+        "description": "MIME type of the content stream",
+        "propertyType": "string",
+        "cardinality": "single",
+        "updatability": "readonly",
+        "required": false,
+        "maxLength": 128
+      },
+      {
+        "id": "system:contentStreamFileName",
+        "description": "File name of the content stream",
+        "propertyType": "string",
+        "cardinality": "single",
+        "updatability": "readonly",
+        "required": false,
+        "maxLength": 1024
+      },
+      {
+        "id": "system:contentStreamId",
+        "description": "Id of the content stream",
+        "propertyType": "id",
+        "cardinality": "single",
+        "updatability": "readonly",
+        "required": false
+      },
+      {
+        "id": "system:contentStreamRange",
+        "description": "Range definitions of the content stream",
+        "propertyType": "string",
+        "cardinality": "single",
+        "updatability": "readonly",
+        "required": false,
+        "maxLength": 2048
+      },
+      {
+        "id": "system:contentStreamRepositoryId",
+        "description": "Repository of the content stream",
+        "propertyType": "string",
+        "cardinality": "single",
+        "updatability": "readonly",
+        "required": false,
+        "maxLength": 64
+      },
+      {
+        "id": "system:digest",
+        "description": "Digest of the content stream",
+        "propertyType": "string",
+        "cardinality": "single",
+        "updatability": "readonly",
+        "required": false,
+        "maxLength": 64
+      },
+      {
+        "id": "system:archivePath",
+        "description": "Archive path",
+        "propertyType": "string",
+        "cardinality": "single",
+        "updatability": "readonly",
+        "required": false,
+        "maxLength": 2048
+      },
+      {
+        "id": "system:rmExpirationDate",
+        "description": "contains the date until the document's content is preserved",
+        "propertyType": "datetime",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "system:rmStartOfRetention",
+        "description": "contains the date from which the retention time was calculated (for documentation purposes only)",
+        "propertyType": "datetime",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "system:rmDestructionDate",
+        "description": "holds the date when the destruction process should be triggered",
+        "propertyType": "datetime",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "system:sourceId",
+        "propertyType": "string",
+        "cardinality": "single",
+        "updatability": "oncreate",
+        "required": true
+      },
+      {
+        "id": "system:targetId",
+        "propertyType": "string",
+        "cardinality": "single",
+        "updatability": "oncreate",
+        "required": true
+      },
+      {
+        "id": "system:context",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      { "id": "system:name", "propertyType": "string", "cardinality": "single", "required": false },
+      { "id": "system:user", "propertyType": "string", "cardinality": "multi", "required": false },
+      {
+        "id": "system:nativeId",
+        "propertyType": "string",
+        "cardinality": "single",
+        "updatability": "oncreate",
+        "required": false
+      },
+      {
+        "id": "system:title",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "system:catalogNativeId",
+        "propertyType": "string",
+        "cardinality": "single",
+        "updatability": "oncreate",
+        "required": false
+      },
+      {
+        "id": "system:dateValidUntil",
+        "propertyType": "datetime",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "system:dateValidFrom",
+        "propertyType": "datetime",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "system:processingRule",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "system:order",
+        "propertyType": "integer",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appSystemmail:subject",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appSystemmail:sent",
+        "propertyType": "datetime",
+        "cardinality": "single",
+        "required": true
+      },
+      {
+        "id": "appSystemmail:from",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": true,
+        "classification": ["email"]
+      },
+      {
+        "id": "appSystemmail:to",
+        "propertyType": "string",
+        "cardinality": "multi",
+        "required": false,
+        "classification": ["email"]
+      },
+      {
+        "id": "appSystemmail:cc",
+        "propertyType": "string",
+        "cardinality": "multi",
+        "required": false,
+        "classification": ["email"]
+      },
+      {
+        "id": "appSystemmail:bcc",
+        "propertyType": "string",
+        "cardinality": "multi",
+        "required": false,
+        "classification": ["email"]
+      },
+      {
+        "id": "appSystemmail:messageId",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appSystemmail:attachments",
+        "propertyType": "string",
+        "cardinality": "multi",
+        "required": false
+      },
+      {
+        "id": "appSystemmail:attachmentCount",
+        "propertyType": "integer",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appSysteminvoice:invoiceNumber",
+        "description": "A unique identifier (BT-1)",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appSysteminvoice:invoiceIssueDate",
+        "description": "The date on which the invoice was issued (BT-2)",
+        "propertyType": "datetime",
+        "cardinality": "single",
+        "required": false,
+        "resolution": "date"
+      },
+      {
+        "id": "appSysteminvoice:paymentDueDate",
+        "description": "The due date of the invoice amount (BT-9)",
+        "propertyType": "datetime",
+        "cardinality": "single",
+        "required": false,
+        "resolution": "date"
+      },
+      {
+        "id": "appSysteminvoice:buyerReference",
+        "description": "An identifier issued by the buyer for a referenced order. Usually \"Leitweg-ID\" (BT-10)",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appSysteminvoice:purchaseOrderReference",
+        "description": "An identifier specified by the buyer for a referenced order (BT-13)",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appSysteminvoice:actualDeliveryDate",
+        "description": "Actual date of delivery or service (BT-72)",
+        "propertyType": "datetime",
+        "cardinality": "single",
+        "required": false,
+        "resolution": "date"
+      },
+      {
+        "id": "appSysteminvoice:paymentTerms",
+        "description": "A text description of the terms of payment, in particular discount terms (BT-20)",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appSysteminvoice:paymentAccountIdentifier",
+        "description": "IBAN for payments in the SEPA area, account number or IBAN in the case of foreign payments (BT-84)",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appSysteminvoice:paymentAccountName",
+        "description": "Name of the account with a payment service provider to which the payment is to be made. (e.g. account holder) (BT-85)",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appSysteminvoice:paymentServiceProviderIdentifier",
+        "description": "BIC of the payment service provider, if the IBAN is not is sufficient (BT-86)",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appSysteminvoice:sellerName",
+        "description": "The full name with which the seller is entered in the commercial register or registered as a taxable person (BT-27)",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appSysteminvoice:sellerVATIdentifier",
+        "description": "The seller's VAT identification number with prefix according to EN ISO 3166-1 “Codes for the representation of the representation of names of countries and their subdivisions” (BT-31)",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appSysteminvoice:sellerAddressLine1",
+        "description": "Usually street and house number of the seller or \"Postfach\" (BT-35)",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appSysteminvoice:sellerAddressLine2",
+        "description": "An additional address line that can be used to provide further details in addition to the main line (BT-36)",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appSysteminvoice:sellerAddressLine3",
+        "description": "An additional address line that can be used to provide further details in addition to the main line (BT-162)",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appSysteminvoice:sellerCity",
+        "description": "Place of the seller's postal address (BT-37)",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appSysteminvoice:sellerPostCode",
+        "description": "The seller's postal code (BT-38)",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appSysteminvoice:sellerCountrySubdivision",
+        "description": "The subdivision of a country (such as region, federal state, province, etc.) (BT-39)",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appSysteminvoice:sellerCountryCode",
+        "description": "A code for the seller's country. A list of permitted countries is available at ISO 3166-1 “Codes for the representation of names of countries and their subdivisions”. Only the alpha-2 representation may be used. (BT-40)",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appSysteminvoice:sellerTaxRegistrationIdentifier",
+        "description": "The seller's tax number (determined by their address) or their registered tax status.(BT-32)",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appSysteminvoice:buyerName",
+        "description": "The buyer's full name (BT-44)",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appSysteminvoice:buyerVATIdentifier",
+        "description": "The buyer's VAT identification number with prefix according to EN ISO 3166-1 “Codes for the representation of the representation of names of countries and their subdivisions” (BT-48)",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appSysteminvoice:buyerAddressLine1",
+        "description": "Usually street and house number of the buyer or \"Postfach\" (BT-50)",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appSysteminvoice:buyerAddressLine2",
+        "description": "An additional address line that can be used to provide further details in addition to the main line (BT-51)",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appSysteminvoice:buyerAddressLine3",
+        "description": "An additional address line that can be used to provide further details in addition to the main line (BT-163)",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appSysteminvoice:buyerCity",
+        "description": "Place of the buyer's postal address (BT-52)",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appSysteminvoice:buyerPostCode",
+        "description": "The buyers's postal code (BT-53)",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appSysteminvoice:buyerCountrySubdivision",
+        "description": "The subdivision of a country (such as region, federal state, province, etc.)  (BT-54)",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appSysteminvoice:buyerCountryCode",
+        "description": "A code for the buyer's country. A list of permitted countries is available at ISO 3166-1 “Codes for the representation of names of countries and their subdivisions”. Only the alpha-2 representation may be used. (BT-55)",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appSysteminvoice:deliverToPartyName",
+        "description": "The name of the recipient if different from the buyer (BT-70)",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appSysteminvoice:deliverToAddressLine1",
+        "description": "Usually street and house number of the recipient or \"Postfach\" (BT-75)",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appSysteminvoice:deliverToAddressLine2",
+        "description": "An additional address line that can be used to provide further details in addition to the main line (BT-76)",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appSysteminvoice:deliverToAddressLine3",
+        "description": "An additional address line that can be used to provide further details in addition to the main line (BT-165)",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appSysteminvoice:deliverToCity",
+        "description": "Place of the recipient's postal address (BT-77)",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appSysteminvoice:deliverToPostCode",
+        "description": "The recipient's postal code (BT-78)",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appSysteminvoice:deliverToCountrySubdivision",
+        "description": "The subdivision of a country (such as region, federal state, province, etc.) (BT-79)",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appSysteminvoice:deliverToCountryCode",
+        "description": "A code for the recipient's country. A list of permitted countries is available at ISO 3166-1 “Codes for the representation of names of countries and their subdivisions”. Only the alpha-2 representation may be used. (BT-80)",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appSysteminvoice:invoiceCurrencyCode",
+        "description": "The currency in which all invoice amounts are stated except for the total VAT amount. This must be stated in the accounting currency. A list of permitted currencies is available at ISO 4217 „Codes for the representation of currencies and funds“ (BT-5)",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appSysteminvoice:invoiceTotalVATAmount",
+        "description": "The total amount of VAT for the invoice (BT-110)",
+        "propertyType": "decimal",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appSysteminvoice:invoiceTotalAmountWithoutVAT",
+        "description": "The total amount of the invoice without VAT (BT-109)",
+        "propertyType": "decimal",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appSysteminvoice:invoiceTotalAmountWithVAT",
+        "description": "The total amount of the invoice with VAT (BT-112)",
+        "propertyType": "decimal",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appSysteminvoice:VATBreakdown",
+        "description": "Information on the VAT breakdown by different categories, tax rates and reasons for exemption (BT-23)",
+        "propertyType": "table",
+        "cardinality": "single",
+        "required": false,
+        "queryable": true,
+        "columnDefinitions": [
+          {
+            "id": "VATCategoryTaxableAmount",
+            "description": "Total of all taxable amounts to which a specific VAT category code and VAT rate apply (if a category-specific VAT rate applies) (BT-116)",
+            "propertyType": "decimal",
+            "cardinality": "single",
+            "required": false
+          },
+          {
+            "id": "VATCategoryTaxAmount",
+            "description": "The total amount to be paid for the respective VAT category. Note: The calculation is made by multiplying the “VATCategoryTaxableAmount” (BT-116) by the “VATCategoryRate” (BT-119) of the respective VAT category (BT-117)",
+            "propertyType": "decimal",
+            "cardinality": "single",
+            "required": false
+          },
+          {
+            "id": "VATCategoryCode",
+            "description": "Code of the VAT category. Available Codes: S (Standard rate); Z (Zero rated goods); E (Exempt from tax); AE (VAT Reverse Charge); K (VAT exempt for EEA intra-community supply of goods and services); G (Free export item, tax not charged); O (Services outside scope of tax); L (Canary Islands general indirect tax); M (Tax for production, services and importation in Ceuta and Melilla) (BT-118)",
+            "propertyType": "string",
+            "cardinality": "single",
+            "required": false
+          },
+          {
+            "id": "VATCategoryRate",
+            "description": "The VAT rate as a percentage that belongs to the VAT category (BT-119)",
+            "propertyType": "decimal",
+            "cardinality": "single",
+            "required": false
+          },
+          {
+            "id": "VATExemptionReasonText",
+            "description": "Reason for exemption from VAT liability (BT-120)",
+            "propertyType": "string",
+            "cardinality": "single",
+            "required": false
+          },
+          {
+            "id": "VATExemptionReasonCode",
+            "description": "A code for the reason for exemption from VAT liability. See code list VATEX “VAT exemption reason code list” (BT-121)",
+            "propertyType": "string",
+            "cardinality": "single",
+            "required": false
+          }
+        ]
+      },
+      {
+        "id": "appSysteminvoice:invoiceLine",
+        "description": "Information on individual invoice items (BT-25)",
+        "propertyType": "table",
+        "cardinality": "single",
+        "required": false,
+        "queryable": true,
+        "columnDefinitions": [
+          {
+            "id": "invoiceLineIdentifier",
+            "description": "Unique invoice item identifier (BT-126)",
+            "propertyType": "string",
+            "cardinality": "single",
+            "required": false
+          },
+          {
+            "id": "invoiceLineNote",
+            "description": "Text note that is relevant for the invoice item (BT-127)",
+            "propertyType": "string",
+            "cardinality": "single",
+            "required": false
+          },
+          {
+            "id": "invoiceLineObjectIdentifier",
+            "description": "An identifier provided by the seller for an object to which the invoice item relates (e.g. meter number, telephone number, vehicle registration number, insured person, subscription number, telephone number) (BT-128)",
+            "propertyType": "string",
+            "cardinality": "single",
+            "required": false
+          },
+          {
+            "id": "invoicedQuantity",
+            "description": " Quantity of the invoiced item (BT-129)",
+            "propertyType": "decimal",
+            "cardinality": "single",
+            "required": false
+          },
+          {
+            "id": "invoicedQuantityUnitOfMeasureCode",
+            "description": "Unit of the invoiced item (BT-130)",
+            "propertyType": "string",
+            "cardinality": "single",
+            "required": false
+          },
+          {
+            "id": "invoiceLineNetAmount",
+            "description": "The total amount of the invoice item excluding VAT, but including all discounts and charges applicable to the invoice item as well as other applicable taxes (BT-131)",
+            "propertyType": "decimal",
+            "cardinality": "single",
+            "required": false
+          },
+          {
+            "id": "invoicedItemVATCategoryCode",
+            "description": "Code of the VAT category applicable to the invoiced item. Available Codes: S (Standard rate); Z (Zero rated goods); E (Exempt from tax); AE (VAT Reverse Charge); K (VAT exempt for EEA intra-community supply of goods and services); G (Free export item, tax not charged); O (Services outside scope of tax); L (Canary Islands general indirect tax); M (Tax for production, services and importation in Ceuta and Melilla) (BT-151)",
+            "propertyType": "string",
+            "cardinality": "single",
+            "required": false
+          },
+          {
+            "id": "invoicedItemVATRate",
+            "description": "The VAT rate as a percentage applicable to the invoiced item (BT-152)",
+            "propertyType": "decimal",
+            "cardinality": "single",
+            "required": false
+          }
+        ]
+      },
+      {
+        "id": "appHrmanagement:salutation",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": true,
+        "classification": ["dynamic:catalog[appHrmanagement:salutations]"]
+      },
+      {
+        "id": "appHrmanagement:prefix",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false,
+        "classification": ["dynamic:catalog[appHrmanagement:prefixes]"]
+      },
+      {
+        "id": "appHrmanagement:firstName",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": true
+      },
+      {
+        "id": "appHrmanagement:lastName",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": true
+      },
+      {
+        "id": "appHrmanagement:birthDate",
+        "propertyType": "datetime",
+        "cardinality": "single",
+        "required": false,
+        "resolution": "date"
+      },
+      {
+        "id": "appHrmanagement:company",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": true,
+        "classification": ["dynamic:catalog[appHrmanagement:companies]"]
+      },
+      {
+        "id": "appHrmanagement:personnelfileClass",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": true,
+        "classification": ["dynamic:catalog[appHrmanagement:personnelfileclasses]"]
+      },
+      {
+        "id": "appHrmanagement:emailAddress",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appHrmanagement:gender",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false,
+        "classification": ["dynamic:catalog[appHrmanagement:gender]"]
+      },
+      {
+        "id": "appHrmanagement:phone",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appHrmanagement:employeeNo",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appHrmanagement:personnelStatus",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false,
+        "classification": ["dynamic:catalog[appHrmanagement:personnelstatuses]"]
+      },
+      {
+        "id": "appHrmanagement:employeeAbbreviation",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appHrmanagement:directDial",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appHrmanagement:bank",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appHrmanagement:bic",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appHrmanagement:iban",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appHrmanagement:workZipcode",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appHrmanagement:workCity",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appHrmanagement:workStreet",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appHrmanagement:title",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appHrmanagement:dimension",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appHrmanagement:absenceStatus",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false,
+        "classification": ["dynamic:catalog[appHrmanagement:absencestatuses]"]
+      },
+      {
+        "id": "appHrmanagement:absenceType",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false,
+        "classification": ["dynamic:catalog[appHrmanagement:absencetypes]"]
+      },
+      {
+        "id": "appHrmanagement:absenceStart",
+        "propertyType": "datetime",
+        "cardinality": "single",
+        "required": false,
+        "resolution": "date"
+      },
+      {
+        "id": "appHrmanagement:absenceEnd",
+        "propertyType": "datetime",
+        "cardinality": "single",
+        "required": false,
+        "resolution": "date"
+      },
+      {
+        "id": "appHrmanagement:absenceDays",
+        "propertyType": "integer",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appHrmanagement:fiscalYear",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appHrmanagement:workationCountry",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false,
+        "classification": ["dynamic:catalog[appHrmanagement:workationcountries]"]
+      },
+      {
+        "id": "appHrmanagement:workationRegion",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appHrmanagement:workationCity",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appHrmanagement:qualificationTitle",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appHrmanagement:qualificationType",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false,
+        "classification": ["dynamic:catalog[appHrmanagement:qualificationtypes]"]
+      },
+      {
+        "id": "appHrmanagement:qualificationStatus",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false,
+        "classification": ["dynamic:catalog[appHrmanagement:qualificationstatuses]"]
+      },
+      {
+        "id": "appHrmanagement:dateOfIssue",
+        "propertyType": "datetime",
+        "cardinality": "single",
+        "required": false,
+        "resolution": "date"
+      },
+      {
+        "id": "appHrmanagement:validUntil",
+        "propertyType": "datetime",
+        "cardinality": "single",
+        "required": false,
+        "resolution": "date"
+      },
+      {
+        "id": "appHrmanagement:institute",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appHrmanagement:number",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appTasks:listname",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": true
+      },
+      {
+        "id": "appTasks:title",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": true
+      },
+      {
+        "id": "appTasks:description",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appTasks:dueDate",
+        "propertyType": "datetime",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appTasks:assignee",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false,
+        "classification": ["id:organization"]
+      },
+      {
+        "id": "appTasks:done",
+        "propertyType": "boolean",
+        "cardinality": "single",
+        "required": false,
+        "defaultValue": [false]
+      },
+      {
+        "id": "appOsdrive:fileName",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": true
+      },
+      {
+        "id": "appAi:serialNumber",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appAi:typeOfComponent",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appAi:manufacturer",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appAi:offerNumber",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appAi:street",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appAi:zipcode",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appAi:offerDate",
+        "propertyType": "datetime",
+        "cardinality": "single",
+        "required": false
+      },
+      { "id": "appAi:city", "propertyType": "string", "cardinality": "single", "required": false },
+      {
+        "id": "appEmbeddedoffice:ID",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": true
+      },
+      {
+        "id": "appEmbeddedoffice:Type",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": true
+      },
+      {
+        "id": "appEmbeddedoffice:Key",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": true
+      },
+      {
+        "id": "appEmbeddedoffice:Status",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": true
+      },
+      {
+        "id": "appEmbeddedoffice:Mode",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": true
+      },
+      {
+        "id": "appEmbeddedoffice:OpenedOn",
+        "propertyType": "datetime",
+        "cardinality": "single",
+        "required": true
+      },
+      {
+        "id": "appEmbeddedoffice:ClosedOn",
+        "propertyType": "datetime",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appEmbeddedoffice:ServerVersion",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appEmbeddedoffice:Timestamp",
+        "propertyType": "datetime",
+        "cardinality": "single",
+        "required": true
+      },
+      {
+        "id": "appEmbeddedoffice:Version",
+        "propertyType": "integer",
+        "cardinality": "single",
+        "required": true
+      },
+      {
+        "id": "appEmbeddedoffice:Users",
+        "propertyType": "string",
+        "cardinality": "multi",
+        "required": false
+      },
+      {
+        "id": "appEmbeddedoffice:Actions",
+        "propertyType": "table",
+        "cardinality": "single",
+        "required": false,
+        "columnDefinitions": [
+          { "id": "Username", "propertyType": "string", "cardinality": "single", "required": true },
+          { "id": "Action", "propertyType": "string", "cardinality": "single", "required": true }
+        ]
+      },
+      {
+        "id": "appEmbeddedoffice:Changes",
+        "propertyType": "table",
+        "cardinality": "single",
+        "required": false,
+        "columnDefinitions": [
+          {
+            "id": "Timestamp",
+            "propertyType": "datetime",
+            "cardinality": "single",
+            "required": true
+          },
+          { "id": "Username", "propertyType": "string", "cardinality": "single", "required": true },
+          { "id": "Name", "propertyType": "string", "cardinality": "single", "required": true }
+        ]
+      },
+      {
+        "id": "appHarpytest:label",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": true
+      },
+      {
+        "id": "appHarpytest:description",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appHarpytest:tags",
+        "propertyType": "string",
+        "cardinality": "multi",
+        "required": false
+      },
+      {
+        "id": "appHarpytest:testString",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appHarpytest:testCatalog",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false,
+        "classification": ["catalog[new,draft,review,released,rejected]"]
+      },
+      {
+        "id": "appHarpytest:testOrganization",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false,
+        "classification": ["id:organization"]
+      },
+      {
+        "id": "appHarpytest:testOrganizationRoles",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false,
+        "classification": ["id:organization[YUUVIS_TENANT_ADMIN]"]
+      },
+      {
+        "id": "appHarpytest:testDateWithTime",
+        "propertyType": "datetime",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appHarpytest:testDate",
+        "propertyType": "datetime",
+        "cardinality": "single",
+        "required": false,
+        "resolution": "date"
+      },
+      {
+        "id": "appHarpytest:testDecimal",
+        "propertyType": "decimal",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appHarpytest:testInteger",
+        "propertyType": "integer",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appHarpytest:testBoolean",
+        "propertyType": "boolean",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appHarpytest:testTable",
+        "propertyType": "table",
+        "cardinality": "single",
+        "required": false,
+        "columnDefinitions": [
+          {
+            "id": "columnInteger",
+            "propertyType": "integer",
+            "cardinality": "single",
+            "required": false
+          },
+          {
+            "id": "columnDecimal",
+            "propertyType": "decimal",
+            "cardinality": "single",
+            "required": false
+          },
+          {
+            "id": "columnString",
+            "propertyType": "string",
+            "cardinality": "single",
+            "required": false
+          }
+        ]
+      },
+      {
+        "id": "appNotes:name",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": true
+      },
+      {
+        "id": "appNotes:collection",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      { "id": "appNotes:tags", "propertyType": "string", "cardinality": "multi", "required": false }
+    ],
+    "typeDocumentDefinition": [
+      {
+        "id": "system:document",
+        "localNamespace": "urn:optimal-systems.de:dmscloud:system",
+        "description": "describes the base document type",
+        "baseId": "system:document",
+        "propertyReference": [
+          { "value": "system:objectId" },
+          { "value": "system:baseTypeId" },
+          { "value": "system:objectTypeId" },
+          { "value": "system:secondaryObjectTypeIds" },
+          { "value": "system:createdBy" },
+          { "value": "system:creationDate" },
+          { "value": "system:lastModifiedBy" },
+          { "value": "system:lastModificationDate" },
+          { "value": "system:versionNumber" },
+          { "value": "system:tenant" },
+          { "value": "system:traceId" },
+          { "value": "system:tags" },
+          { "value": "system:parentId" },
+          { "value": "system:parentObjectTypeId" },
+          { "value": "system:contentStreamLength" },
+          { "value": "system:contentStreamMimeType" },
+          { "value": "system:contentStreamFileName" },
+          { "value": "system:contentStreamId" },
+          { "value": "system:contentStreamRange" },
+          { "value": "system:contentStreamRepositoryId" },
+          { "value": "system:digest" },
+          { "value": "system:archivePath" }
+        ],
+        "uniqueConstraint": [],
+        "contentStreamAllowed": "allowed"
+      },
+      {
+        "id": "appTasks:task",
+        "baseId": "system:document",
+        "propertyReference": [
+          { "value": "appTasks:title" },
+          { "value": "appTasks:description" },
+          { "value": "appTasks:dueDate" },
+          { "value": "appTasks:assignee" },
+          { "value": "appTasks:done" }
+        ],
+        "uniqueConstraint": [],
+        "classification": ["app:private"],
+        "contentStreamAllowed": "notallowed"
+      },
+      {
+        "id": "appEmbeddedoffice:Event",
+        "baseId": "system:document",
+        "propertyReference": [
+          { "value": "appEmbeddedoffice:ID" },
+          { "value": "appEmbeddedoffice:Key" },
+          { "value": "appEmbeddedoffice:Version" },
+          { "value": "appEmbeddedoffice:Status" },
+          { "value": "appEmbeddedoffice:Mode" },
+          { "value": "appEmbeddedoffice:Timestamp" },
+          { "value": "appEmbeddedoffice:Users" },
+          { "value": "appEmbeddedoffice:Actions" },
+          { "value": "appEmbeddedoffice:Changes" },
+          { "value": "appEmbeddedoffice:ServerVersion" }
+        ],
+        "uniqueConstraint": [],
+        "contentStreamAllowed": "allowed"
+      }
+    ],
+    "typeFolderDefinition": [
+      {
+        "id": "system:folder",
+        "localNamespace": "urn:optimal-systems.de:dmscloud:system",
+        "description": "describes the base folder type",
+        "baseId": "system:folder",
+        "propertyReference": [
+          { "value": "system:objectId" },
+          { "value": "system:baseTypeId" },
+          { "value": "system:objectTypeId" },
+          { "value": "system:secondaryObjectTypeIds" },
+          { "value": "system:createdBy" },
+          { "value": "system:creationDate" },
+          { "value": "system:lastModifiedBy" },
+          { "value": "system:lastModificationDate" },
+          { "value": "system:versionNumber" },
+          { "value": "system:tenant" },
+          { "value": "system:traceId" },
+          { "value": "system:tags" },
+          { "value": "system:parentId" },
+          { "value": "system:parentObjectTypeId" }
+        ],
+        "uniqueConstraint": []
+      },
+      {
+        "id": "appTasks:tasklist",
+        "baseId": "system:folder",
+        "propertyReference": [{ "value": "appTasks:listname" }],
+        "uniqueConstraint": []
+      },
+      {
+        "id": "appEmbeddedoffice:Document",
+        "baseId": "system:folder",
+        "propertyReference": [
+          { "value": "appEmbeddedoffice:ID" },
+          { "value": "appEmbeddedoffice:Type" },
+          { "value": "appEmbeddedoffice:Key" },
+          { "value": "appEmbeddedoffice:Status" },
+          { "value": "appEmbeddedoffice:Mode" },
+          { "value": "appEmbeddedoffice:OpenedOn" },
+          { "value": "appEmbeddedoffice:ClosedOn" }
+        ],
+        "uniqueConstraint": []
+      }
+    ],
+    "typeRelationshipDefinition": [
+      {
+        "id": "system:relationship",
+        "localNamespace": "urn:optimal-systems.de:dmscloud:system",
+        "description": "describes the base relationship type",
+        "baseId": "system:relationship",
+        "propertyReference": [
+          { "value": "system:objectId" },
+          { "value": "system:baseTypeId" },
+          { "value": "system:objectTypeId" },
+          { "value": "system:createdBy" },
+          { "value": "system:creationDate" },
+          { "value": "system:lastModifiedBy" },
+          { "value": "system:lastModificationDate" },
+          { "value": "system:tenant" },
+          { "value": "system:traceId" },
+          { "value": "system:sourceId" },
+          { "value": "system:targetId" }
+        ],
+        "uniqueConstraint": [],
+        "allowedSourceType": [],
+        "allowedTargetType": [],
+        "contentStreamAllowed": "notallowed"
+      }
+    ],
+    "typeItemDefinition": [
+      {
+        "id": "system:item",
+        "localNamespace": "urn:optimal-systems.de:dmscloud:system",
+        "description": "describes the base item type",
+        "baseId": "system:item",
+        "propertyReference": [
+          { "value": "system:objectId" },
+          { "value": "system:baseTypeId" },
+          { "value": "system:objectTypeId" },
+          { "value": "system:secondaryObjectTypeIds" },
+          { "value": "system:createdBy" },
+          { "value": "system:creationDate" },
+          { "value": "system:lastModifiedBy" },
+          { "value": "system:lastModificationDate" },
+          { "value": "system:versionNumber" },
+          { "value": "system:tenant" },
+          { "value": "system:traceId" },
+          { "value": "system:tags" },
+          { "value": "system:parentId" },
+          { "value": "system:parentObjectTypeId" },
+          { "value": "system:contentStreamLength" },
+          { "value": "system:contentStreamMimeType" },
+          { "value": "system:contentStreamFileName" },
+          { "value": "system:contentStreamId" },
+          { "value": "system:contentStreamRange" },
+          { "value": "system:contentStreamRepositoryId" },
+          { "value": "system:digest" },
+          { "value": "system:archivePath" }
+        ],
+        "uniqueConstraint": [],
+        "contentStreamAllowed": "allowed"
+      }
+    ],
+    "typeSecondaryDefinition": [
+      {
+        "id": "system:secondary",
+        "localNamespace": "urn:optimal-systems.de:dmscloud:system",
+        "description": "describes the base secondary type",
+        "baseId": "system:secondary",
+        "propertyReference": [],
+        "uniqueConstraint": []
+      },
+      {
+        "id": "system:rmDestructionRetention",
+        "localNamespace": "urn:optimal-systems.de:dmscloud:system",
+        "description": "can be used to apply retentions on objects",
+        "baseId": "system:secondary",
+        "propertyReference": [
+          { "value": "system:rmExpirationDate" },
+          { "value": "system:rmStartOfRetention" },
+          { "value": "system:rmDestructionDate" }
+        ],
+        "uniqueConstraint": []
+      },
+      {
+        "id": "system:configuration",
+        "localNamespace": "urn:optimal-systems.de:dmscloud:system",
+        "baseId": "system:secondary",
+        "propertyReference": [
+          { "value": "system:context" },
+          { "value": "system:name" },
+          { "value": "system:user" }
+        ],
+        "uniqueConstraint": [],
+        "contentStreamAllowed": "required"
+      },
+      {
+        "id": "system:catalog",
+        "baseId": "system:secondary",
+        "propertyReference": [
+          { "value": "system:nativeId", "required": true },
+          { "value": "system:title", "required": false }
+        ],
+        "uniqueConstraint": [
+          {
+            "propertyReference": [
+              { "value": "system:nativeId", "caseSensitivity": "caseSensitive" }
+            ]
+          }
+        ],
+        "contentStreamAllowed": "notallowed"
+      },
+      {
+        "id": "system:catalogEntry",
+        "baseId": "system:secondary",
+        "propertyReference": [
+          { "value": "system:nativeId", "required": true },
+          { "value": "system:title", "required": false },
+          { "value": "system:catalogNativeId", "required": true },
+          { "value": "system:dateValidUntil", "required": false },
+          { "value": "system:dateValidFrom", "required": false },
+          { "value": "system:processingRule", "required": false },
+          { "value": "system:order" }
+        ],
+        "uniqueConstraint": [
+          {
+            "propertyReference": [
+              { "value": "system:nativeId", "caseSensitivity": "caseSensitive" },
+              { "value": "system:catalogNativeId", "caseSensitivity": "caseSensitive" }
+            ]
+          }
+        ],
+        "contentStreamAllowed": "notallowed"
+      },
+      {
+        "id": "appSystemmail:email",
+        "baseId": "system:secondary",
+        "propertyReference": [
+          { "value": "appSystemmail:subject" },
+          { "value": "appSystemmail:sent" },
+          { "value": "appSystemmail:from" },
+          { "value": "appSystemmail:to" },
+          { "value": "appSystemmail:cc" },
+          { "value": "appSystemmail:bcc" },
+          { "value": "appSystemmail:messageId" },
+          { "value": "appSystemmail:attachments" },
+          { "value": "appSystemmail:attachmentCount" }
+        ],
+        "uniqueConstraint": [],
+        "contentStreamAllowed": "required"
+      },
+      {
+        "id": "appSysteminvoice:invoice",
+        "baseId": "system:secondary",
+        "propertyReference": [
+          { "value": "appSysteminvoice:invoiceNumber" },
+          { "value": "appSysteminvoice:invoiceIssueDate" },
+          { "value": "appSysteminvoice:paymentDueDate" },
+          { "value": "appSysteminvoice:buyerReference" },
+          { "value": "appSysteminvoice:purchaseOrderReference" },
+          { "value": "appSysteminvoice:actualDeliveryDate" },
+          { "value": "appSysteminvoice:paymentTerms" },
+          { "value": "appSysteminvoice:paymentAccountIdentifier" },
+          { "value": "appSysteminvoice:paymentAccountName" },
+          { "value": "appSysteminvoice:paymentServiceProviderIdentifier" },
+          { "value": "appSysteminvoice:sellerName" },
+          { "value": "appSysteminvoice:sellerVATIdentifier" },
+          { "value": "appSysteminvoice:sellerAddressLine1" },
+          { "value": "appSysteminvoice:sellerAddressLine2" },
+          { "value": "appSysteminvoice:sellerAddressLine3" },
+          { "value": "appSysteminvoice:sellerCity" },
+          { "value": "appSysteminvoice:sellerPostCode" },
+          { "value": "appSysteminvoice:sellerCountrySubdivision" },
+          { "value": "appSysteminvoice:sellerCountryCode" },
+          { "value": "appSysteminvoice:sellerTaxRegistrationIdentifier" },
+          { "value": "appSysteminvoice:buyerName" },
+          { "value": "appSysteminvoice:buyerVATIdentifier" },
+          { "value": "appSysteminvoice:buyerAddressLine1" },
+          { "value": "appSysteminvoice:buyerAddressLine2" },
+          { "value": "appSysteminvoice:buyerAddressLine3" },
+          { "value": "appSysteminvoice:buyerCity" },
+          { "value": "appSysteminvoice:buyerPostCode" },
+          { "value": "appSysteminvoice:buyerCountrySubdivision" },
+          { "value": "appSysteminvoice:buyerCountryCode" },
+          { "value": "appSysteminvoice:deliverToPartyName" },
+          { "value": "appSysteminvoice:deliverToAddressLine1" },
+          { "value": "appSysteminvoice:deliverToAddressLine2" },
+          { "value": "appSysteminvoice:deliverToAddressLine3" },
+          { "value": "appSysteminvoice:deliverToCity" },
+          { "value": "appSysteminvoice:deliverToPostCode" },
+          { "value": "appSysteminvoice:deliverToCountrySubdivision" },
+          { "value": "appSysteminvoice:deliverToCountryCode" },
+          { "value": "appSysteminvoice:invoiceCurrencyCode" },
+          { "value": "appSysteminvoice:invoiceTotalVATAmount" },
+          { "value": "appSysteminvoice:invoiceTotalAmountWithoutVAT" },
+          { "value": "appSysteminvoice:invoiceTotalAmountWithVAT" },
+          { "value": "appSysteminvoice:VATBreakdown" },
+          { "value": "appSysteminvoice:invoiceLine" }
+        ],
+        "uniqueConstraint": []
+      },
+      {
+        "id": "appHrmanagement:employee",
+        "baseId": "system:secondary",
+        "propertyReference": [
+          { "value": "appHrmanagement:salutation" },
+          { "value": "appHrmanagement:prefix" },
+          { "value": "appHrmanagement:firstName" },
+          { "value": "appHrmanagement:lastName" },
+          { "value": "appHrmanagement:birthDate" },
+          { "value": "appHrmanagement:personnelfileClass" },
+          { "value": "appHrmanagement:gender" },
+          { "value": "appHrmanagement:company" },
+          { "value": "appHrmanagement:emailAddress" },
+          { "value": "appHrmanagement:phone" },
+          { "value": "appHrmanagement:employeeNo" },
+          { "value": "appHrmanagement:personnelStatus" },
+          { "value": "appHrmanagement:employeeAbbreviation" },
+          { "value": "appHrmanagement:directDial" },
+          { "value": "appHrmanagement:bank" },
+          { "value": "appHrmanagement:bic" },
+          { "value": "appHrmanagement:iban" },
+          { "value": "appHrmanagement:workZipcode" },
+          { "value": "appHrmanagement:workCity" },
+          { "value": "appHrmanagement:workStreet" }
+        ],
+        "uniqueConstraint": []
+      },
+      {
+        "id": "appHrmanagement:idpicture",
+        "baseId": "system:secondary",
+        "propertyReference": [
+          { "value": "appHrmanagement:title" },
+          { "value": "appHrmanagement:dimension" }
+        ],
+        "uniqueConstraint": [],
+        "contentStreamAllowed": "required"
+      },
+      {
+        "id": "appHrmanagement:absence",
+        "baseId": "system:secondary",
+        "propertyReference": [
+          { "value": "appHrmanagement:absenceStatus" },
+          { "value": "appHrmanagement:absenceType" },
+          { "value": "appHrmanagement:absenceStart" },
+          { "value": "appHrmanagement:absenceEnd" },
+          { "value": "appHrmanagement:absenceDays" },
+          { "value": "appHrmanagement:fiscalYear" },
+          { "value": "appHrmanagement:workationCountry" },
+          { "value": "appHrmanagement:workationRegion" },
+          { "value": "appHrmanagement:workationCity" }
+        ],
+        "uniqueConstraint": [],
+        "contentStreamAllowed": "allowed"
+      },
+      {
+        "id": "appHrmanagement:qualification",
+        "baseId": "system:secondary",
+        "propertyReference": [
+          { "value": "appHrmanagement:qualificationTitle" },
+          { "value": "appHrmanagement:qualificationType" },
+          { "value": "appHrmanagement:qualificationStatus" },
+          { "value": "appHrmanagement:dateOfIssue" },
+          { "value": "appHrmanagement:validUntil" },
+          { "value": "appHrmanagement:institute" },
+          { "value": "appHrmanagement:number" }
+        ],
+        "uniqueConstraint": [],
+        "contentStreamAllowed": "allowed"
+      },
+      {
+        "id": "appOsdrive:file",
+        "baseId": "system:secondary",
+        "propertyReference": [{ "value": "appOsdrive:fileName" }],
+        "uniqueConstraint": []
+      },
+      {
+        "id": "appAi:declarationOfConformity",
+        "baseId": "system:secondary",
+        "propertyReference": [
+          { "value": "appAi:serialNumber" },
+          { "value": "appAi:typeOfComponent" },
+          { "value": "appAi:manufacturer" }
+        ],
+        "uniqueConstraint": [],
+        "contentStreamAllowed": "required"
+      },
+      {
+        "id": "appHarpytest:sotTestAllFields",
+        "baseId": "system:secondary",
+        "propertyReference": [
+          { "value": "appHarpytest:testString" },
+          { "value": "appHarpytest:testCatalog" },
+          { "value": "appHarpytest:testOrganization" },
+          { "value": "appHarpytest:testDateWithTime" },
+          { "value": "appHarpytest:testDate" },
+          { "value": "appHarpytest:testDecimal" },
+          { "value": "appHarpytest:testInteger" },
+          { "value": "appHarpytest:testBoolean" },
+          { "value": "appHarpytest:testTable" }
+        ],
+        "uniqueConstraint": []
+      },
+      {
+        "id": "appHarpytest:collection",
+        "baseId": "system:secondary",
+        "propertyReference": [
+          { "value": "appHarpytest:label" },
+          { "value": "appHarpytest:description" },
+          { "value": "appHarpytest:tags" }
+        ],
+        "uniqueConstraint": []
+      },
+      {
+        "id": "appNotes:note",
+        "baseId": "system:secondary",
+        "propertyReference": [
+          { "value": "appNotes:name" },
+          { "value": "appNotes:collection" },
+          { "value": "appNotes:tags" }
+        ],
+        "uniqueConstraint": []
+      }
+    ]
+  },
+  {
+    "system:ren:text:ocr_label": "OCR",
+    "system:ren:text:ocr:1_label": "Marked",
+    "system:ren:text:ocr:1_description": "Marked for OCR",
+    "system:ren:text:ocr:2_label": "In OCR",
+    "system:ren:text:ocr:2_description": "OCR in progress",
+    "system:ren:text:ocr:3_label": "Successful",
+    "system:ren:text:ocr:3_description": "OCR Successful, search index has been updated.",
+    "system:ren:text:ocr:100_label": "Failed",
+    "system:ren:text:ocr:100_description": "An error occured during OCR or while updating the search index.",
+    "system:createdBy_label": "Created by",
+    "system:creationDate_label": "Created",
+    "system:lastModifiedBy_label": "Modified by",
+    "system:lastModificationDate_label": "Modified on",
+    "system:versionNumber_label": "Version number",
+    "system:contentStreamLength_label": "File size",
+    "system:contentStreamMimeType_label": "MIME type",
+    "system:contentStreamFileName_label": "File name",
+    "audit:custom:7748_label": "Document was edited during a O365 session.",
+    "createTime_label": "Received on",
+    "dueDate_label": "Due on",
+    "appSystemmail": "Email",
+    "appSystemmail:email_label": "Email",
+    "appSystemmail:email_description": "Document with an email file",
+    "appSystemmail:subject_label": "Subject",
+    "appSystemmail:sent_label": "Sent",
+    "appSystemmail:from_label": "From",
+    "appSystemmail:to_label": "To",
+    "appSystemmail:cc_label": "CC",
+    "appSystemmail:bcc_label": "BCC",
+    "appSystemmail:messageId_label": "Message ID",
+    "appSystemmail:attachments_label": "Attachments",
+    "appSystemmail:attachmentCount_label": "Number of attachments",
+    "appSysteminvoice": "Rechnung",
+    "appSysteminvoice:invoice_label": "Invoice",
+    "appSysteminvoice:invoiceNumber_label": "Invoice number",
+    "appSysteminvoice:invoiceIssueDate_label": "Invoice issue date",
+    "appSysteminvoice:paymentDueDate_label": "Payment due date",
+    "appSysteminvoice:buyerReference_label": "Routing path ID",
+    "appSysteminvoice:purchaseOrderReference_label": "Purchase order reference",
+    "appSysteminvoice:paymentTerms_label": "Payment terms",
+    "appSysteminvoice:paymentAccountIdentifier_label": "Payment account (IBAN)",
+    "appSysteminvoice:paymentAccountName_label": "Payment account name",
+    "appSysteminvoice:paymentServiceProviderIdentifier_label": "Payment service provider (BIC)",
+    "appSysteminvoice:sellerName_label": "Seller name",
+    "appSysteminvoice:sellerVATIdentifier_label": "VAT identifier",
+    "appSysteminvoice:sellerAddressLine1_label": "Address line 1",
+    "appSysteminvoice:sellerAddressLine2_label": "Address line 2",
+    "appSysteminvoice:sellerAddressLine3_label": "Address line 3",
+    "appSysteminvoice:sellerCity_label": "City",
+    "appSysteminvoice:sellerPostCode_label": "Post code",
+    "appSysteminvoice:sellerCountrySubdivision_label": "State/province",
+    "appSysteminvoice:sellerCountryCode_label": "Country code",
+    "appSysteminvoice:sellerTaxRegistrationIdentifier_label": "Tax registration identifier",
+    "appSysteminvoice:buyerName_label": "Buyer name",
+    "appSysteminvoice:buyerVATIdentifier_label": "VAT identifier",
+    "appSysteminvoice:buyerAddressLine1_label": "Address line 1",
+    "appSysteminvoice:buyerAddressLine2_label": "Address line 2",
+    "appSysteminvoice:buyerAddressLine3_label": "Address line 3",
+    "appSysteminvoice:buyerCity_label": "City",
+    "appSysteminvoice:buyerPostCode_label": "Post code",
+    "appSysteminvoice:buyerCountrySubdivision_label": "State/province",
+    "appSysteminvoice:buyerCountryCode_label": "Country",
+    "appSysteminvoice:deliverToPartyName_label": "Deliver to party name",
+    "appSysteminvoice:deliverToAddressLine1_label": "Address line 1",
+    "appSysteminvoice:deliverToAddressLine2_label": "Address line 2",
+    "appSysteminvoice:deliverToAddressLine3_label": "Address line 3",
+    "appSysteminvoice:deliverToCity_label": "City",
+    "appSysteminvoice:deliverToPostCode_label": "Post code",
+    "appSysteminvoice:deliverToCountrySubdivision_label": "State/province",
+    "appSysteminvoice:deliverToCountryCode_label": "Country",
+    "appSysteminvoice:invoiceCurrencyCode_label": "Currency",
+    "appSysteminvoice:invoiceTotalAmountWithoutVAT_label": "Total amount without VAT",
+    "appSysteminvoice:invoiceTotalAmountWithVAT_label": "Total amount with VAT",
+    "appSysteminvoice:VATBreakdown_label": "VAT breakdown",
+    "VATCategoryTaxableAmount_label": "Taxable amount",
+    "VATCategoryTaxAmount_label": "Category tax amount",
+    "VATCategoryCode_label": "Category code",
+    "VATCategoryRate_label": "Category rate",
+    "VATExemptionReasonText_label": "Exemption reason",
+    "VATExemptionReasonCode_label": "Exemption code",
+    "appSysteminvoice:invoiceLine_label": "Invoice item",
+    "invoicedItemVATCategoryCode_label": "VAT code",
+    "invoicedItemVATRate_label": "VAT rate",
+    "invoicedQuantity_label": "Quantity",
+    "invoicedQuantityUnitOfMeasureCode_label": "Unit",
+    "invoiceLineIdentifier_label": "Position",
+    "invoiceLineNetAmount_label": "Net amount",
+    "invoiceLineNote_label": "Note",
+    "invoiceLineObjectIdentifier_label": "Article ID",
+    "appSysteminvoice:formGroupInvoice_label": "Invoice data",
+    "appSysteminvoice:formGroupVendor_label": "Seller data",
+    "appSysteminvoice:formGroupRecipient_label": "Receiver data",
+    "appSysteminvoice:formGroupBuyer_label": "Buyer data",
+    "appSysteminvoice:actualDeliveryDate_label": "Actual delivery date",
+    "appSysteminvoice:invoiceTotalVATAmount_label": "Total VAT amount",
+    "appHrmanagement:salutation_label": "Salutation",
+    "appHrmanagement:salutation_description": null,
+    "appHrmanagement:prefix_label": "Title",
+    "appHrmanagement:prefix_description": null,
+    "appHrmanagement:firstName_label": "First name",
+    "appHrmanagement:firstName_description": null,
+    "appHrmanagement:lastName_label": "Last name",
+    "appHrmanagement:lastName_description": null,
+    "appHrmanagement:birthDate_label": "Date of birth",
+    "appHrmanagement:birthDate_description": null,
+    "appHrmanagement:company_label": "Company",
+    "appHrmanagement:company_description": null,
+    "appHrmanagement:personnelfileClass_label": "Category",
+    "appHrmanagement:personnelfileClass_description": null,
+    "appHrmanagement:emailAddress_label": "e-mail address",
+    "appHrmanagement:emailAddress_description": null,
+    "appHrmanagement:gender_label": "Gender",
+    "appHrmanagement:gender_description": null,
+    "appHrmanagement:phone_label": "Telephone",
+    "appHrmanagement:phone_description": null,
+    "appHrmanagement:employeeNo_label": "Employee no.",
+    "appHrmanagement:employeeNo_description": null,
+    "appHrmanagement:personnelStatus_label": "Status",
+    "appHrmanagement:personnelStatus_description": null,
+    "appHrmanagement:employeeAbbreviation_label": "Employee abbreviation",
+    "appHrmanagement:employeeAbbreviation_description": null,
+    "appHrmanagement:directDial_label": "Extension number",
+    "appHrmanagement:directDial_description": null,
+    "appHrmanagement:bank_label": "Bank",
+    "appHrmanagement:bank_description": null,
+    "appHrmanagement:bic_label": "BIC",
+    "appHrmanagement:bic_description": null,
+    "appHrmanagement:iban_label": "IBAN",
+    "appHrmanagement:iban_description": null,
+    "appHrmanagement:workZipcode_label": "ZIP code",
+    "appHrmanagement:workZipcode_description": null,
+    "appHrmanagement:workCity_label": "Location",
+    "appHrmanagement:workCity_description": null,
+    "appHrmanagement:workStreet_label": "Street",
+    "appHrmanagement:workStreet_description": null,
+    "appHrmanagement": null,
+    "appHrmanagement:employee_label": "Employee",
+    "appHrmanagement:employee_description": "Human Resources Management",
+    "appHrmanagement:personnelstatuses_label": null,
+    "appHrmanagement:personnelstatuses_description": null,
+    "appHrmanagement:salutations_label": null,
+    "appHrmanagement:salutations_description": null,
+    "appHrmanagement:companies_label": null,
+    "appHrmanagement:companies_description": null,
+    "appHrmanagement:personnelfileclasses_label": null,
+    "appHrmanagement:personnelfileclasses_description": null,
+    "appHrmanagement:prefixes_label": null,
+    "appHrmanagement:prefixes_description": null,
+    "appHrmanagement:idpicture_label": "Picture",
+    "appHrmanagement:idpicture_description": "Human Resources Management",
+    "appHrmanagement:width_label": "Width",
+    "appHrmanagement:width_description": null,
+    "appHrmanagement:height_label": "Height",
+    "appHrmanagement:height_description": null,
+    "appHrmanagement:absence_label": "Absence",
+    "appHrmanagement:absences_description": "Human Resources Management",
+    "appHrmanagement:absenceStatus_label": "Status",
+    "appHrmanagement:absenceStatus_description": null,
+    "appHrmanagement:absenceType_label": "Type",
+    "appHrmanagement:absenceType_description": null,
+    "appHrmanagement:absenceStart_label": "Start",
+    "appHrmanagement:absenceStart_description": null,
+    "appHrmanagement:absenceEnd_label": "End",
+    "appHrmanagement:absenceEnd_description": null,
+    "appHrmanagement:absenceDays_label": "Day(s)",
+    "appHrmanagement:absenceDays_description": null,
+    "appHrmanagement:fiscalYear_label": "Fiscal year",
+    "appHrmanagement:fiscalYear_description": null,
+    "appHrmanagement:workationCountry_label": "Workation country",
+    "appHrmanagement:workationCountry_description": null,
+    "appHrmanagement:workationRegion_label": "Workation region",
+    "appHrmanagement:workationRegion_description": "e.g. canton, province, state",
+    "appHrmanagement:workationCity_label": "Workation location",
+    "appHrmanagement:workationCity_description": null,
+    "appHrmanagement:qualification_label": "Qualification",
+    "appHrmanagement:qualification_description": "Human Resources Management",
+    "appHrmanagement:qualificationTitle_label": "Title",
+    "appHrmanagement:qualificationTitle_description": null,
+    "appHrmanagement:qualificationType_label": "Type",
+    "appHrmanagement:qualificationType_description": null,
+    "appHrmanagement:qualificationStatus_label": "Status",
+    "appHrmanagement:qualificationStatus_description": null,
+    "appHrmanagement:dateOfIssue_label": "Date of issue",
+    "appHrmanagement:dateOfIssue_description": null,
+    "appHrmanagement:validUntil_label": "Valid until",
+    "appHrmanagement:validUntil_description": null,
+    "appHrmanagement:institute_label": "Institute",
+    "appHrmanagement:institute_description": null,
+    "appHrmanagement:number_label": "Number",
+    "appHrmanagement:number_description": null,
+    "appOsdrive": "yuuvis explorer",
+    "appOsdrive:fileName_label": "Name",
+    "appOsdrive:fileName_description": "Name of the object",
+    "appAi": null,
+    "appAi:invoice_label": "Invoice",
+    "appAi:invoice_description": null,
+    "appAi:issuingCompanyName_label": "Issuer",
+    "appAi:issuingCompanyName_description": null,
+    "appAi:receivingCompanyName_label": "Recipient",
+    "appAi:receivingCompanyName_description": null,
+    "appAi:issuedDate_label": "Invoice Date",
+    "appAi:issuedDate_description": null,
+    "appAi:invoiceNumber_label": "Invoice Number",
+    "appAi:invoiceNumber_description": null,
+    "appAi:amount_label": "Amount",
+    "appAi:amount_description": null,
+    "appAi:baseAmount_label": "Base Amount",
+    "appAi:baseAmount_description": null,
+    "appAi:issuerTaxNumber_label": "Issuer VAT ID",
+    "appAi:issuerTaxNumber_description": null,
+    "appAi:receiverTaxNumber_label": "Recipient VAT ID",
+    "appAi:receiverTaxNumber_description": null,
+    "appAi:currency_label": "Currency",
+    "appAi:currency_description": null,
+    "appAi:taxAmount_label": "VAT",
+    "appAi:taxAmount_description": null,
+    "appAi:iban_label": "IBAN",
+    "appAi:iban_description": null,
+    "appAi:declarationOfConformity_label": "Declaration of Conformity",
+    "appAi:declarationOfConformity_description": null,
+    "appAi:serialNumber_label": "Serial number",
+    "appAi:serialNumber_description": null,
+    "appAi:typeOfComponent_label": "Type of the component",
+    "appAi:typeOfComponent_description": null,
+    "appAi:manufacturer_label": "Manufacturer",
+    "appAi:manufacturer_description": null,
+    "appAi:offer_label": "Offer",
+    "appAi:offer_description": null,
+    "appAi:offerNumber_label": "Offer number",
+    "appAi:offerNumber_description": null,
+    "appAi:street_label": "Street",
+    "appAi:street_description": null,
+    "appAi:zipcode_label": "Postal code",
+    "appAi:zipcode_description": null,
+    "appAi:offerDate_label": "Offer date",
+    "appAi:offerDate_description": null,
+    "appAi:city_label": "City",
+    "appAi:city_description": null,
+    "appHarpytest:testString_label": "Test String",
+    "appHarpytest:testString_description": "Description for String",
+    "appHarpytest:testCatalog_label": "Test Catalog",
+    "appHarpytest:testCatalog_description": "Description for Catalog",
+    "appHarpytest:testCatalogDynamic_label": "Test Dynamic Catalog",
+    "appHarpytest:testCatalogDynamic_description": "Description for Dynamic Catalog",
+    "appHarpytest:testOrganization_label": "Test Organization",
+    "appHarpytest:testOrganization_description": "Description for Organization",
+    "appHarpytest:testOrganizationRoles_label": "Test OrganizationRoles",
+    "appHarpytest:testOrganizationRoles_description": "Description for OrganizationRoles",
+    "appHarpytest:testDateWithTime_label": "Test DateWithTime",
+    "appHarpytest:testDateWithTime_description": "Description for DateWithTime",
+    "appHarpytest:testDate_label": "Test Date",
+    "appHarpytest:testDate_description": "Description for Date",
+    "appHarpytest:testDecimal_label": "Test Decimal",
+    "appHarpytest:testDecimal_description": "Description for Decimal",
+    "appHarpytest:testInteger_label": "Test Integer",
+    "appHarpytest:testInteger_description": "Description for Integer",
+    "appHarpytest:testBoolean_label": "Test Boolean",
+    "appHarpytest:testBoolean_description": "Description for Boolean",
+    "appHarpytest:testTable_label": "Test Table",
+    "appHarpytest:testTable_description": "Description for Table",
+    "appHarpytest:sotTestAllFields_label": "Harpy All Fields",
+    "appHarpytest:sotTestAllFields_description": "SOT zum testen mit möglichst vielen Feldtypen"
+  }
+]

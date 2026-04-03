@@ -1,0 +1,410 @@
+[
+      {
+        "id": "appSysteminvoice:invoiceNumber",
+        "description": "A unique identifier (BT-1)",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appSysteminvoice:invoiceIssueDate",
+        "description": "The date on which the invoice was issued (BT-2)",
+        "propertyType": "datetime",
+        "cardinality": "single",
+        "required": false,
+        "resolution": "date"
+      },
+      {
+        "id": "appSysteminvoice:paymentDueDate",
+        "description": "The due date of the invoice amount (BT-9)",
+        "propertyType": "datetime",
+        "cardinality": "single",
+        "required": false,
+        "resolution": "date"
+      },
+      {
+        "id": "appSysteminvoice:buyerReference",
+        "description": "An identifier issued by the buyer for a referenced order. Usually \"Leitweg-ID\" (BT-10)",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appSysteminvoice:purchaseOrderReference",
+        "description": "An identifier specified by the buyer for a referenced order (BT-13)",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appSysteminvoice:actualDeliveryDate",
+        "description": "Actual date of delivery or service (BT-72)",
+        "propertyType": "datetime",
+        "cardinality": "single",
+        "required": false,
+        "resolution": "date"
+      },
+      {
+        "id": "appSysteminvoice:paymentTerms",
+        "description": "A text description of the terms of payment, in particular discount terms (BT-20)",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appSysteminvoice:paymentAccountIdentifier",
+        "description": "IBAN for payments in the SEPA area, account number or IBAN in the case of foreign payments (BT-84)",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appSysteminvoice:paymentAccountName",
+        "description": "Name of the account with a payment service provider to which the payment is to be made. (e.g. account holder) (BT-85)",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appSysteminvoice:paymentServiceProviderIdentifier",
+        "description": "BIC of the payment service provider, if the IBAN is not is sufficient (BT-86)",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appSysteminvoice:sellerName",
+        "description": "The full name with which the seller is entered in the commercial register or registered as a taxable person (BT-27)",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appSysteminvoice:sellerVATIdentifier",
+        "description": "The seller's VAT identification number with prefix according to EN ISO 3166-1 “Codes for the representation of the representation of names of countries and their subdivisions” (BT-31)",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appSysteminvoice:sellerAddressLine1",
+        "description": "Usually street and house number of the seller or \"Postfach\" (BT-35)",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appSysteminvoice:sellerAddressLine2",
+        "description": "An additional address line that can be used to provide further details in addition to the main line (BT-36)",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appSysteminvoice:sellerAddressLine3",
+        "description": "An additional address line that can be used to provide further details in addition to the main line (BT-162)",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appSysteminvoice:sellerCity",
+        "description": "Place of the seller's postal address (BT-37)",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appSysteminvoice:sellerPostCode",
+        "description": "The seller's postal code (BT-38)",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appSysteminvoice:sellerCountrySubdivision",
+        "description": "The subdivision of a country (such as region, federal state, province, etc.) (BT-39)",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appSysteminvoice:sellerCountryCode",
+        "description": "A code for the seller's country. A list of permitted countries is available at ISO 3166-1 “Codes for the representation of names of countries and their subdivisions”. Only the alpha-2 representation may be used. (BT-40)",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appSysteminvoice:sellerTaxRegistrationIdentifier",
+        "description": "The seller's tax number (determined by their address) or their registered tax status.(BT-32)",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appSysteminvoice:buyerName",
+        "description": "The buyer's full name (BT-44)",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appSysteminvoice:buyerVATIdentifier",
+        "description": "The buyer's VAT identification number with prefix according to EN ISO 3166-1 “Codes for the representation of the representation of names of countries and their subdivisions” (BT-48)",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appSysteminvoice:buyerAddressLine1",
+        "description": "Usually street and house number of the buyer or \"Postfach\" (BT-50)",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appSysteminvoice:buyerAddressLine2",
+        "description": "An additional address line that can be used to provide further details in addition to the main line (BT-51)",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appSysteminvoice:buyerAddressLine3",
+        "description": "An additional address line that can be used to provide further details in addition to the main line (BT-163)",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appSysteminvoice:buyerCity",
+        "description": "Place of the buyer's postal address (BT-52)",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appSysteminvoice:buyerPostCode",
+        "description": "The buyers's postal code (BT-53)",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appSysteminvoice:buyerCountrySubdivision",
+        "description": "The subdivision of a country (such as region, federal state, province, etc.)  (BT-54)",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appSysteminvoice:buyerCountryCode",
+        "description": "A code for the buyer's country. A list of permitted countries is available at ISO 3166-1 “Codes for the representation of names of countries and their subdivisions”. Only the alpha-2 representation may be used. (BT-55)",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appSysteminvoice:deliverToPartyName",
+        "description": "The name of the recipient if different from the buyer (BT-70)",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appSysteminvoice:deliverToAddressLine1",
+        "description": "Usually street and house number of the recipient or \"Postfach\" (BT-75)",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appSysteminvoice:deliverToAddressLine2",
+        "description": "An additional address line that can be used to provide further details in addition to the main line (BT-76)",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appSysteminvoice:deliverToAddressLine3",
+        "description": "An additional address line that can be used to provide further details in addition to the main line (BT-165)",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appSysteminvoice:deliverToCity",
+        "description": "Place of the recipient's postal address (BT-77)",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appSysteminvoice:deliverToPostCode",
+        "description": "The recipient's postal code (BT-78)",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appSysteminvoice:deliverToCountrySubdivision",
+        "description": "The subdivision of a country (such as region, federal state, province, etc.) (BT-79)",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appSysteminvoice:deliverToCountryCode",
+        "description": "A code for the recipient's country. A list of permitted countries is available at ISO 3166-1 “Codes for the representation of names of countries and their subdivisions”. Only the alpha-2 representation may be used. (BT-80)",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appSysteminvoice:invoiceCurrencyCode",
+        "description": "The currency in which all invoice amounts are stated except for the total VAT amount. This must be stated in the accounting currency. A list of permitted currencies is available at ISO 4217 „Codes for the representation of currencies and funds“ (BT-5)",
+        "propertyType": "string",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appSysteminvoice:invoiceTotalVATAmount",
+        "description": "The total amount of VAT for the invoice (BT-110)",
+        "propertyType": "decimal",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appSysteminvoice:invoiceTotalAmountWithoutVAT",
+        "description": "The total amount of the invoice without VAT (BT-109)",
+        "propertyType": "decimal",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appSysteminvoice:invoiceTotalAmountWithVAT",
+        "description": "The total amount of the invoice with VAT (BT-112)",
+        "propertyType": "decimal",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "id": "appSysteminvoice:VATBreakdown",
+        "description": "Information on the VAT breakdown by different categories, tax rates and reasons for exemption (BT-23)",
+        "propertyType": "table",
+        "cardinality": "single",
+        "required": false,
+        "queryable": true,
+        "columnDefinitions": [
+          {
+            "id": "VATCategoryTaxableAmount",
+            "description": "Total of all taxable amounts to which a specific VAT category code and VAT rate apply (if a category-specific VAT rate applies) (BT-116)",
+            "propertyType": "decimal",
+            "cardinality": "single",
+            "required": false
+          },
+          {
+            "id": "VATCategoryTaxAmount",
+            "description": "The total amount to be paid for the respective VAT category. Note: The calculation is made by multiplying the “VATCategoryTaxableAmount” (BT-116) by the “VATCategoryRate” (BT-119) of the respective VAT category (BT-117)",
+            "propertyType": "decimal",
+            "cardinality": "single",
+            "required": false
+          },
+          {
+            "id": "VATCategoryCode",
+            "description": "Code of the VAT category. Available Codes: S (Standard rate); Z (Zero rated goods); E (Exempt from tax); AE (VAT Reverse Charge); K (VAT exempt for EEA intra-community supply of goods and services); G (Free export item, tax not charged); O (Services outside scope of tax); L (Canary Islands general indirect tax); M (Tax for production, services and importation in Ceuta and Melilla) (BT-118)",
+            "propertyType": "string",
+            "cardinality": "single",
+            "required": false
+          },
+          {
+            "id": "VATCategoryRate",
+            "description": "The VAT rate as a percentage that belongs to the VAT category (BT-119)",
+            "propertyType": "decimal",
+            "cardinality": "single",
+            "required": false
+          },
+          {
+            "id": "VATExemptionReasonText",
+            "description": "Reason for exemption from VAT liability (BT-120)",
+            "propertyType": "string",
+            "cardinality": "single",
+            "required": false
+          },
+          {
+            "id": "VATExemptionReasonCode",
+            "description": "A code for the reason for exemption from VAT liability. See code list VATEX “VAT exemption reason code list” (BT-121)",
+            "propertyType": "string",
+            "cardinality": "single",
+            "required": false
+          }
+        ]
+      },
+      {
+        "id": "appSysteminvoice:invoiceLine",
+        "description": "Information on individual invoice items (BT-25)",
+        "propertyType": "table",
+        "cardinality": "single",
+        "required": false,
+        "queryable": true,
+        "columnDefinitions": [
+          {
+            "id": "invoiceLineIdentifier",
+            "description": "Unique invoice item identifier (BT-126)",
+            "propertyType": "string",
+            "cardinality": "single",
+            "required": false
+          },
+          {
+            "id": "invoiceLineNote",
+            "description": "Text note that is relevant for the invoice item (BT-127)",
+            "propertyType": "string",
+            "cardinality": "single",
+            "required": false
+          },
+          {
+            "id": "invoiceLineObjectIdentifier",
+            "description": "An identifier provided by the seller for an object to which the invoice item relates (e.g. meter number, telephone number, vehicle registration number, insured person, subscription number, telephone number) (BT-128)",
+            "propertyType": "string",
+            "cardinality": "single",
+            "required": false
+          },
+          {
+            "id": "invoicedQuantity",
+            "description": " Quantity of the invoiced item (BT-129)",
+            "propertyType": "decimal",
+            "cardinality": "single",
+            "required": false
+          },
+          {
+            "id": "invoicedQuantityUnitOfMeasureCode",
+            "description": "Unit of the invoiced item (BT-130)",
+            "propertyType": "string",
+            "cardinality": "single",
+            "required": false
+          },
+          {
+            "id": "invoiceLineNetAmount",
+            "description": "The total amount of the invoice item excluding VAT, but including all discounts and charges applicable to the invoice item as well as other applicable taxes (BT-131)",
+            "propertyType": "decimal",
+            "cardinality": "single",
+            "required": false
+          },
+          {
+            "id": "invoicedItemVATCategoryCode",
+            "description": "Code of the VAT category applicable to the invoiced item. Available Codes: S (Standard rate); Z (Zero rated goods); E (Exempt from tax); AE (VAT Reverse Charge); K (VAT exempt for EEA intra-community supply of goods and services); G (Free export item, tax not charged); O (Services outside scope of tax); L (Canary Islands general indirect tax); M (Tax for production, services and importation in Ceuta and Melilla) (BT-151)",
+            "propertyType": "string",
+            "cardinality": "single",
+            "required": false
+          },
+          {
+            "id": "invoicedItemVATRate",
+            "description": "The VAT rate as a percentage applicable to the invoiced item (BT-152)",
+            "propertyType": "decimal",
+            "cardinality": "single",
+            "required": false
+          }
+        ]
+      }
+]
