@@ -1,0 +1,51 @@
+appId: com.text-extract-ai.companion
+productName: Text Extract AI Companion
+directories:
+  output: release
+  buildResources: resources
+
+files:
+  - dist/**/*
+  - node_modules/**/*
+  - package.json
+
+mac:
+  category: public.app-category.productivity
+  target:
+    - target: dmg
+      arch:
+        - x64
+        - arm64
+  hardenedRuntime: true
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  requestedExecutionLevel: asInvoker
+
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  perMachine: false
+
+linux:
+  target:
+    - target: AppImage
+      arch:
+        - x64
+  category: Utility
+
+# Include onnxruntime native binaries
+extraResources:
+  - from: node_modules/onnxruntime-node/bin
+    to: onnxruntime
+    filter:
+      - "**/*"
+
+# Auto-update configuration
+publish:
+  provider: github
+  owner: andelz
+  repo: text-extract-ai

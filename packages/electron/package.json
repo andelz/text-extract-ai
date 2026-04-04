@@ -1,0 +1,30 @@
+{
+  "name": "@text-extract-ai/companion",
+  "version": "1.0.0",
+  "description": "Local document extraction companion — native GPU-accelerated inference",
+  "type": "module",
+  "main": "dist/main.js",
+  "scripts": {
+    "dev": "tsx src/main.ts",
+    "build": "tsc",
+    "start": "electron dist/main.js",
+    "dist": "electron-builder"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^4.0.1",
+    "@text-extract-ai/shared": "workspace:*",
+    "express": "^5.2.1",
+    "multer": "^2.1.1",
+    "onnxruntime-node": "^1.21.0",
+    "sharp": "^0.33.5",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/multer": "^2.1.0",
+    "@types/ws": "^8.18.0",
+    "electron": "^34.0.0",
+    "electron-builder": "^26.0.0",
+    "typescript": "~5.9.2"
+  }
+}
