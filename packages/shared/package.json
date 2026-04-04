@@ -1,0 +1,12 @@
+{
+  "name": "@text-extract-ai/shared",
+  "version": "1.0.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./schemas/invoice": "./src/schemas/invoice.schema.json"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.2"
+  }
+}
